@@ -9,7 +9,7 @@ A field map of *Open and Emergent Problems in Agentic Privacy and Security: A Co
 
 **Live: https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/**
 
-Eighteen pages plus a spine:
+Nineteen pages plus a spine:
 
 - **The lens** (`concepts/`): Contextual Integrity applied to agents; the three challenge
   dimensions and the four threat models.
@@ -23,7 +23,7 @@ Eighteen pages plus a spine:
 
 The index and the 10-minute guide carry the report's five reasoning steps as a spine with the
 pages hung off each step. "What came next" (index, dated) and the per-page "Further reading"
-lists track work after the report, checked against arXiv on 2026-10-26.
+lists track recent work around the report, checked against arXiv on 2026-10-26.
 
 Original explanation, grounded in the report. Section, page and open-problem numbers are the
 report's own; the report is © its authors. Related: [CIMemories, mapped](https://idvorkin-ai-tools.github.io/cimemories-field-map/).

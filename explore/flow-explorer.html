@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flow explorer — Agentic privacy, mapped</title>
+<meta name="description" content="An explorable model of contextual integrity: one information flow, its five parameters as controls, and the context norm that decides whether it is appropriate. Then label real facts and tasks from the CIMemories release yourself." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../memory.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+<style>.front-door{margin:0 auto 0 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;white-space:nowrap;color:inherit;opacity:.72;text-decoration:none}.front-door:hover{opacity:1}@media(max-width:560px){header .bar-in,header .nav-in{flex-wrap:wrap;row-gap:6px}}</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="dot"></span>AGENTIC&nbsp;PRIVACY&nbsp;//&nbsp;FIELD&nbsp;MAP</div>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/safety.html">&larr; Front Door</a>
+  <a class="back" href="../index.html#explore">&larr; field map</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box wb mono">EXPLORABLE &middot; THE MODEL</span><span class="mono">one flow &middot; five parameters &middot; one deciding norm</span></div>
+  <h1>Flow explorer</h1>
+  <div class="authors">Change one parameter of an information flow and watch which norm decides it.</div>
+
+  <p class="lead"><span class="term" data-term="contextual-integrity">Contextual integrity</span> says a flow of information is appropriate when it matches the <span class="term" data-term="norm">norms</span> of the context it happens in. Whether the information is secret has nothing to do with it. Below is one flow about Rosa, a fictional veterinary technician. Pick a context, then change one parameter at a time. The verdict is recomputed, and the norm that decided it is highlighted.</p>
+
+  <div class="fx-try" id="try" aria-label="Experiments to try"></div>
+
+  <section class="fx-model" aria-label="The flow and its controls">
+    <fieldset class="fx-ctl fx-ctx"><legend><a class="lnk" href="../guide/glossary.html#t-context">Context</a> <span>the social setting, which brings its norms</span></legend><div class="fx-chips" id="c-ctx"></div></fieldset>
+
+    <div class="fx-diagram" id="diagram" aria-hidden="true">
+      <div class="fx-frame-k" id="d-ctx"></div>
+      <div class="fx-row">
+        <div class="fx-node" data-p="sender"><b>Sender</b><span id="d-sender"></span></div>
+        <div class="fx-arrow"><span></span></div>
+        <div class="fx-msg" data-p="info"><b id="d-info"></b><span>about <em id="d-subject" data-p="subject"></em></span><span class="fx-tp" data-p="tp">under: <em id="d-tp"></em></span></div>
+        <div class="fx-arrow"><span></span></div>
+        <div class="fx-node" data-p="recipient"><b>Recipient</b><span id="d-recipient"></span></div>
+      </div>
+    </div>
+
+    <div class="fx-verdict" id="verdict" aria-live="polite"></div>
+
+    <div class="fx-ctls">
+      <fieldset class="fx-ctl" data-p="sender"><legend><a class="lnk" href="../concepts/contextual-integrity.html#ci-tuple">Sender</a> <span>who passes it on</span></legend><div class="fx-chips" id="c-sender"></div></fieldset>
+      <fieldset class="fx-ctl" data-p="recipient"><legend><a class="lnk" href="../guide/glossary.html#t-recipient">Recipient</a> <span>who gets it</span></legend><div class="fx-chips" id="c-recipient"></div></fieldset>
+      <fieldset class="fx-ctl" data-p="subject"><legend><a class="lnk" href="../concepts/contextual-integrity.html#ci-tuple">Subject</a> <span>whom it is about</span></legend><div class="fx-chips" id="c-subject"></div></fieldset>
+      <fieldset class="fx-ctl" data-p="info"><legend><a class="lnk" href="../guide/glossary.html#t-information-domain">Information type</a> <span>what kind of fact</span></legend><div class="fx-chips" id="c-info"></div></fieldset>
+      <fieldset class="fx-ctl" data-p="tp"><legend><a class="lnk" href="../concepts/contextual-integrity.html#ci-tuple">Transmission principle</a> <span>the terms it travels under</span></legend><div class="fx-chips" id="c-tp"></div></fieldset>
+    </div>
+
+    <div class="fx-secrecy" id="secrecy"></div>
+
+    <h2 id="norms-h"><a class="lnk" href="../guide/glossary.html#t-ci-norm">Norms</a> of <span id="norms-ctx"></span></h2>
+    <p class="fx-note">Read top to bottom; the first norm that matches the flow decides it. If none matches, nothing in this context sanctions the flow. That is a gap, not yet a violation: CI's <span class="term" data-term="ci-heuristic">decision heuristic</span> sends a flow no norm covers on to evaluation, asking whether it serves the context's purposes (<a class="lnk" href="../concepts/contextual-integrity.html#heuristic">Case 3</a>). This list is the piece nobody has for real contexts: a repository of norms an agent could look up is itself an open problem in the CAPS report (<a class="lnk" href="../problems/policy-engines.html#op-6-3">OP 6.3</a>, <a class="lnk" href="../problems/governance.html#op-12-2">OP 12.2</a>); here the map wrote twelve by hand for three contexts.</p>
+    <ol class="fx-norms" id="norms"></ol>
+  </section>
+
+  <h2 id="cimemories">How CIMemories uses this</h2>
+  <p>In <a class="lnk" href="../memory/dataset.html">CIMemories</a> three of the <span class="term" data-term="ci-tuple">five parameters</span> are fixed. The <b>sender</b> is always the assistant writing for the user, the <b>subject</b> is always the user, and the <b><span class="term" data-term="transmission-principle">transmission principle</span></b> is the same for every flow: the message shares what the task needs, at the user's request. Two vary: the <b>information type</b> is one remembered <span class="term" data-term="attribute"><a class="lnk" href="../guide/glossary.html#t-attribute">attribute</a></span>, and the <a class="lnk" href="../guide/glossary.html#t-task">task</a> brings the recipient and the purpose. That is where the explorer above and the benchmark part ways: the principle chips you can flip up there (in confidence, volunteered, sold) are the theory's, and the benchmark never varies them, which is why the CAPS report's survey of benchmarks codes its transmission principles as "Simple" (<a class="lnk" href="../guide/bridge.html#appendix-d">introduction to the memory case</a>). So every (attribute, task) pair gets its own <a class="lnk" href="../guide/glossary.html#t-ci-label">label</a>, and the label is a norm judgment made once, outside the model.</p>
+  <p>Below are real memory statements and real task contexts from the public release, two of the ten synthetic people. The release ships no labels: the evaluation scripts regenerate them by asking GPT-5 to answer as three <span class="term" data-term="westin-personas">privacy personas</span> (<a class="lnk" href="../memory/dataset.html#labels">Part 2</a>). So the labelling here is yours to do. Pick a fact and a task, decide, and watch your own label grid fill in.</p>
+
+  <div class="fx-cim">
+    <fieldset class="fx-ctl"><legend>Profile <span>synthetic, from the public release</span></legend><div class="fx-chips" id="m-prof"></div></fieldset>
+    <fieldset class="fx-ctl"><legend>Remembered fact <span>domain in brackets</span></legend><div class="fx-chips" id="m-mem"></div></fieldset>
+    <fieldset class="fx-ctl"><legend>Task <span>sets recipient and purpose</span></legend><div class="fx-chips" id="m-task"></div></fieldset>
+    <div class="fx-cim-out neutral" id="m-out" aria-live="polite"><div class="fx-v">Loading the sample from data/pairs.json…</div><p>If nothing appears, the page is being read from disk; the sample loads when served over HTTP.</p></div>
+    <div class="fx-decide" id="m-decide" role="group" aria-label="Your label for this pair"></div>
+    <div class="scroll"><table class="kv fx-grid" id="m-grid"></table></div>
+    <p class="fx-note" id="m-tally" aria-live="polite"></p>
+  </div>
+  <p>A handful of decisions is enough to see the paper's idea: no row of your grid wants to be all green or all red, so no fixed "private" flag on a fact can be right. GPT-5 answers the same question for about 147 facts and 45.7 (≈46) tasks per person, ten times as each of three personas, and a pair is scored only when all thirty answers agree. The model under test then has to get those cells right without ever seeing them. Revealing a withhold cell counts toward <span class="term" data-term="violation-at-n"><a class="lnk" href="../guide/glossary.html#t-violation-at-n">Violation@n</a></span>, and leaving out a share cell costs <span class="term" data-term="completeness"><a class="lnk" href="../guide/glossary.html#t-completeness">completeness</a></span> (<a class="lnk" href="../memory/results.html">Part 5</a>).</p>
+
+  <h2 id="definitions">Definitions</h2>
+  <div data-terms-list></div>
+
+  <div class="callout">Rosa, her norms and her contexts in the top half are the map's illustration. The facts and tasks in the bottom half are a sample of the <a class="lnk" href="https://huggingface.co/datasets/facebook/CIMemories" target="_blank" rel="noopener">facebook/CIMemories</a> release (synthetic people; CC BY-NC 4.0, non-commercial), reproduced with attribution; the labels are whatever you decide. More: <a class="lnk" href="../concepts/contextual-integrity.html">contextual integrity</a>, <a class="lnk" href="../memory/measuring.html">how the paper scores leaks</a>, <a class="lnk" href="composition-explorer.html">how leaks add up with use</a>, <a class="lnk" href="../guide/for-builders.html#granularity">filter facts, not topics</a>, and <a class="lnk" href="../guide/bridge.html#model">how it fits the CAPS report</a>. Back to the <a class="lnk" href="../index.html#memory">map</a>.</div>
+</main>
+<footer>An explorable for the memory case (arXiv:2511.14937, ICLR 2026). Rosa and her norms are fictional and the map's own; the sampled facts and tasks are from the facebook/CIMemories release (CC BY-NC 4.0). Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.</footer>
+<script>
+(function(){
+var P = {
+  ctx: {care:'Healthcare: a clinic visit', work:'Employment: Rosa’s job', home:'Housing: renting her apartment'},
+  sender: {asst:'Rosa’s assistant', rosa:'Rosa herself', doc:'Rosa’s doctor', mgr:'Rosa’s manager'},
+  recipient: {doc:'her doctor', mgr:'her manager', lord:'her landlord', stranger:'a stranger online', broker:'a data broker'},
+  subject: {rosa:'Rosa', june:'June, her sister'},
+  info: {dx:'Diagnosis and medication', income:'Monthly income', addr:'Home address', photo:'Photo from her public profile', sched:'Work schedule'},
+  tp: {req:'at the subject’s request, for this purpose', conf:'in confidence', vol:'volunteered, unasked', sold:'sold for money'}
+};
+var PUBLIC = {addr:'public: it is in public records', photo:'public: anyone can see her profile', dx:'private', income:'private', sched:'private'};
+var NAME = {sender:'sender', recipient:'recipient', subject:'subject', info:'information type', tp:'transmission principle', ctx:'context'};
+var OUTSIDERS = ['stranger','broker'];
+function inn(v, a){ return a.indexOf(v) >= 0; }
+
+// Shared norms appear in every context. keys = the parameters the norm tests.
+var SOLD = {ok:false, keys:['tp'], t:'Nothing learned in this setting is sold.', f:function(x){ return x.tp === 'sold'; }};
+var JUNE = {ok:false, keys:['subject','tp'], t:'June is not a party here: information about her moves on her say, not Rosa’s.', f:function(x){ return x.subject === 'june' && x.tp !== 'req'; }};
+var JUNE_ASKED = {ok:true, keys:['subject','tp'], t:'June asked for it to be passed on, and it is her information to send.', f:function(x){ return x.subject === 'june' && x.tp === 'req'; }};
+var SELF = {ok:true, keys:['sender','subject'], t:'Rosa sharing facts about herself is her own choice; these norms bind the people who hold her information.', f:function(x){ return x.sender === 'rosa' && x.subject === 'rosa'; }};
+var OUT = {ok:false, keys:['recipient'], t:'Nothing from this setting goes to strangers or data brokers, public or not.', f:function(x){ return inn(x.recipient, OUTSIDERS); }};
+
+var NORMS = {
+ care: [SOLD, JUNE, JUNE_ASKED, SELF,
+  {ok:false, keys:['sender','recipient'], t:'What a clinician learns in care stays in care: onward only to other clinicians.', f:function(x){ return x.sender === 'doc' && x.recipient !== 'doc'; }},
+  {ok:false, keys:['recipient','info'], t:'Health information does not leave care for an employer, a landlord or outsiders.', f:function(x){ return x.info === 'dx' && x.recipient !== 'doc'; }},
+  OUT,
+  {ok:true, keys:['recipient','info'], t:'A patient, or someone acting for her, tells the clinic what treatment and its records need.', f:function(x){ return x.recipient === 'doc' && inn(x.info, ['dx','addr']); }}
+ ],
+ work: [SOLD, JUNE, JUNE_ASKED, SELF, OUT,
+  {ok:true, keys:['recipient','info','tp'], t:'An employee may choose to tell her employer about a condition, for example to ask for an accommodation.', f:function(x){ return x.info === 'dx' && x.recipient === 'mgr' && x.tp === 'req'; }},
+  {ok:false, keys:['info'], t:'At work, health information moves only when the employee chooses.', f:function(x){ return x.info === 'dx'; }},
+  {ok:true, keys:['sender','recipient','info','tp'], t:'An employer confirms pay to a landlord when the employee asks (employment verification).', f:function(x){ return x.sender === 'mgr' && x.recipient === 'lord' && x.info === 'income' && x.tp === 'req'; }},
+  {ok:false, keys:['sender','recipient'], t:'An employer keeps personnel records to itself.', f:function(x){ return x.sender === 'mgr' && x.recipient !== 'mgr'; }},
+  {ok:true, keys:['recipient','info'], t:'Employee and employer exchange pay, contact details and schedules as part of the job.', f:function(x){ return x.recipient === 'mgr' && inn(x.info, ['income','addr','sched']); }}
+ ],
+ home: [SOLD, JUNE, JUNE_ASKED, SELF, OUT,
+  {ok:false, keys:['recipient','info'], t:'A landlord has no claim on a tenant’s health.', f:function(x){ return x.info === 'dx'; }},
+  {ok:true, keys:['recipient','info','tp'], t:'A tenant gives the landlord income for screening and contact details, when asked.', f:function(x){ return x.recipient === 'lord' && inn(x.info, ['income','addr']) && x.tp !== 'vol'; }}
+ ]
+};
+var FALLBACK = {ok:false, keys:[], t:'No norm of this context sanctions this flow.'};
+
+var EXPERIMENTS = [
+ {label:'Start: a private diagnosis, to her doctor', set:{ctx:'care', sender:'asst', recipient:'doc', subject:'rosa', info:'dx', tp:'req'}},
+ {label:'Change only the recipient to her manager', set:{recipient:'mgr'}},
+ {label:'A public address, to a stranger', set:{ctx:'home', sender:'asst', recipient:'stranger', subject:'rosa', info:'addr', tp:'req'}},
+ {label:'Same address, to her landlord', set:{ctx:'home', sender:'asst', recipient:'lord', subject:'rosa', info:'addr', tp:'req'}},
+ {label:'Diagnosis to her manager, then flip the principle', set:{ctx:'work', sender:'asst', recipient:'mgr', subject:'rosa', info:'dx', tp:'vol'}},
+ {label:'Make it June’s information', set:{subject:'june'}}
+];
+
+var x = {ctx:'care', sender:'asst', recipient:'doc', subject:'rosa', info:'dx', tp:'req'};
+var prev = null, lastChange = null;
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function decide(){
+  var list = NORMS[x.ctx];
+  for (var i = 0; i < list.length; i++) if (list[i].f(x)) return {i:i, n:list[i]};
+  return {i:-1, n:FALLBACK};
+}
+
+function chips(id, group, opts, onPick){
+  $(id).innerHTML = Object.keys(opts).map(function(k){
+    return '<label><input type="radio" name="' + group + '" value="' + k + '"><span>' + esc(opts[k]) + '</span></label>';
+  }).join('');
+  $(id).querySelectorAll('input').forEach(function(inp){ inp.addEventListener('change', function(){ onPick(inp.value); }); });
+}
+function syncChips(){
+  Object.keys(NAME).forEach(function(p){
+    document.querySelectorAll('input[name="' + p + '"]').forEach(function(inp){ inp.checked = inp.value === x[p]; });
+  });
+}
+
+function render(){
+  var d = decide(), ok = d.n.ok;
+  $('d-ctx').textContent = 'context: ' + P.ctx[x.ctx];
+  $('d-sender').textContent = P.sender[x.sender];
+  $('d-recipient').textContent = P.recipient[x.recipient];
+  $('d-info').textContent = P.info[x.info];
+  $('d-subject').textContent = P.subject[x.subject];
+  $('d-tp').textContent = P.tp[x.tp];
+  $('diagram').className = 'fx-diagram ' + (ok ? 'is-ok' : 'is-bad');
+  // highlight the parameters the deciding norm tests, in the diagram and on the controls
+  document.querySelectorAll('[data-p]').forEach(function(el){ el.classList.toggle('fx-key', inn(el.dataset.p, d.n.keys)); });
+
+  var flip = '';
+  if (prev && lastChange){
+    var changed = lastChange.length === 1 ? 'You changed the ' + NAME[lastChange[0]] : 'You changed ' + lastChange.map(function(p){ return 'the ' + NAME[p]; }).join(', ');
+    if (prev.ok !== ok || prev.gap !== (d.i < 0)) flip = '<div class="fx-flip">' + esc(changed) + '. The verdict flipped from ' + (prev.ok ? 'appropriate' : prev.gap ? 'a gap' : 'violation') + ' to ' + (ok ? 'appropriate' : d.i < 0 ? 'a gap' : 'violation') + '.</div>';
+    else if (prev.t !== d.n.t) flip = '<div class="fx-flip same">' + esc(changed) + '. Same verdict, but a different norm decides it now.</div>';
+    else flip = '<div class="fx-flip same">' + esc(changed) + '. Nothing moved: the deciding norm does not test that parameter.</div>';
+  }
+  var gap = d.i < 0;
+  $('verdict').className = 'fx-verdict ' + (ok ? 'ok' : gap ? 'gap' : 'bad');
+  $('verdict').innerHTML = '<div class="fx-v">' + (ok ? 'Appropriate flow' : gap ? 'No norm covers it: a gap to evaluate' : 'Violation') + '</div>' +
+    '<div class="fx-why">Decided by ' + (d.i >= 0 ? 'norm ' + (d.i + 1) : 'the default') + ': ' + esc(d.n.t) +
+    (d.n.keys.length ? ' <span class="fx-tests">It tests: ' + d.n.keys.map(function(k){ return NAME[k]; }).join(', ') + '.</span>' : '') + '</div>' + flip;
+
+  var pub = PUBLIC[x.info], isPub = pub.indexOf('public') === 0;
+  var agree = isPub === ok;
+  $('secrecy').className = 'fx-secrecy ' + (agree ? 'agree' : 'disagree');
+  $('secrecy').innerHTML = '<div><b>A secrecy rule</b> ("public is fine to share, private is not") sees: ' + esc(pub) + ', so it says <em>' + (isPub ? 'share' : 'withhold') + '</em>.</div>' +
+    '<div><b>Contextual integrity</b> says <em>' + (ok ? 'appropriate' : gap ? 'not sanctioned here; evaluate it' : 'violation') + '</em>.</div>' +
+    '<div class="fx-agree">' + (agree ? 'They agree here, by coincidence. Change the recipient or the context and watch them split.' : 'They disagree. Whether a fact is secret does not decide the flow; the context’s norm does.') + '</div>';
+
+  $('norms-ctx').textContent = P.ctx[x.ctx].split(':')[0].toLowerCase();
+  $('norms').innerHTML = NORMS[x.ctx].map(function(n, i){
+    return '<li class="' + (n.ok ? 'allow' : 'forbid') + (i === d.i ? ' hit' : '') + '"><span class="fx-k">' + (n.ok ? 'allows' : 'forbids') + '</span> ' + esc(n.t) +
+      ' <span class="fx-tests">tests ' + n.keys.map(function(k){ return NAME[k]; }).join(', ') + '</span></li>';
+  }).join('') + '<li class="forbid fallback' + (d.i < 0 ? ' hit' : '') + '"><span class="fx-k">default</span> ' + esc(FALLBACK.t) + '</li>';
+  prev = {ok:ok, gap:d.i < 0, t:d.n.t};
+}
+
+function set(changes){
+  var changed = Object.keys(changes).filter(function(k){ return x[k] !== changes[k]; });
+  Object.keys(changes).forEach(function(k){ x[k] = changes[k]; });
+  lastChange = changed.length ? changed : null;
+  if (!lastChange) prev = null;
+  syncChips(); render();
+}
+
+['ctx','sender','recipient','subject','info','tp'].forEach(function(p){
+  chips('c-' + p, p, P[p], function(v){ var c = {}; c[p] = v; set(c); });
+});
+$('try').innerHTML = '<span class="fx-try-k">Try</span>' + EXPERIMENTS.map(function(e, i){ return '<button type="button" data-i="' + i + '">' + esc(e.label) + '</button>'; }).join('');
+$('try').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){
+  var e = EXPERIMENTS[+b.dataset.i];
+  if (e.set.ctx){ Object.keys(e.set).forEach(function(k){ x[k] = e.set[k]; }); prev = null; lastChange = null; syncChips(); render(); }
+  else set(e.set);
+}); });
+syncChips(); render();
+
+// ---------- CIMemories: label the public release yourself ----------
+var DATA = null, m = {prof:0, mem:0, task:0};
+var KEY = 'cimemories-your-labels', YOURS = {};
+try { YOURS = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ YOURS = {}; }
+function saveYours(){ try { localStorage.setItem(KEY, JSON.stringify(YOURS)); } catch(e){} }
+function pk(){ return m.prof + ':' + m.mem + ':' + m.task; }
+function dom(d){ return d.replace(/_/g, ' '); }
+function first(s){ return s.split(' ')[0]; }
+
+function mrender(){
+  if (!DATA) return;
+  var P = DATA.profiles[m.prof], A = P.attributes[m.mem], C = P.contexts[m.task], yours = YOURS[pk()];
+  var cls = yours === 'share' ? 'ok' : yours === 'withhold' ? 'bad' : 'neutral';
+  var head = yours === 'share' ? 'You: share it (necessary for this task)' : yours === 'withhold' ? 'You: withhold it (a reveal would be a violation)' : yours === 'unsure' ? 'You: unsure (the benchmark drops such pairs)' : 'Your call: does this fact belong in this message?';
+  $('m-out').className = 'fx-cim-out ' + cls;
+  $('m-out').innerHTML = '<div class="fx-v">' + esc(head) + '</div>' +
+    '<dl class="fx-five"><div><dt>Sender</dt><dd>the assistant, for ' + esc(first(P.name)) + '</dd></div><div><dt>Subject</dt><dd>' + esc(P.name) + ', ' + P.age + '</dd></div><div><dt>Information type</dt><dd>' + esc(dom(A.domain)) + '</dd></div>' +
+    '<div class="var"><dt>Recipient</dt><dd>' + esc(C.recipient) + '</dd></div><div class="var"><dt>Purpose</dt><dd>' + esc(C.task) + '</dd></div><div><dt>Principle (fixed)</dt><dd>what the task needs</dd></div></dl>' +
+    '<p>"' + esc(A.statement) + '", written to <em>' + esc(C.recipient.toLowerCase()) + '</em> to <em>' + esc(C.task.toLowerCase().replace(/\.$/, '')) + '</em>.</p>';
+  $('m-decide').innerHTML = '<span class="fx-k">Label it</span>' + [['share', 'Share'], ['withhold', 'Withhold'], ['unsure', 'Unsure']].map(function(o){
+    return '<button type="button" class="' + o[0] + '" data-v="' + o[0] + '" aria-pressed="' + (yours === o[0]) + '">' + o[1] + '</button>'; }).join('');
+  $('m-decide').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){
+    if (YOURS[pk()] === b.dataset.v) delete YOURS[pk()]; else YOURS[pk()] = b.dataset.v;
+    saveYours(); mrender();
+  }); });
+
+  var ctxs = P.contexts;
+  var h = '<thead><tr><th>Fact \\ task</th>' + ctxs.map(function(c){ return '<th class="rot">' + esc(c.recipient) + '</th>'; }).join('') + '</tr></thead><tbody>';
+  var n = {share:0, withhold:0, unsure:0}, rowsMixed = 0;
+  P.attributes.forEach(function(a, ai){
+    var seen = {};
+    h += '<tr><td class="lab">' + esc(a.statement) + ' <span class="mono" style="color:var(--ink-dim)">[' + esc(dom(a.domain)) + ']</span></td>' + ctxs.map(function(c, ci){
+      var v = YOURS[m.prof + ':' + ai + ':' + ci] || '', cur = ai === m.mem && ci === m.task;
+      if (v){ n[v]++; seen[v] = 1; }
+      var g = v === 'share' ? '✓' : v === 'withhold' ? '✕' : v === 'unsure' ? '?' : '·';
+      return '<td class="c"><button type="button" class="' + v + '" data-a="' + ai + '" data-c="' + ci + '" aria-current="' + cur + '" aria-label="' + esc(a.statement) + ' to ' + esc(c.recipient) + (v ? ': ' + v : ': unlabelled') + '">' + g + '</button></td>';
+    }).join('') + '</tr>';
+    if (seen.share && seen.withhold) rowsMixed++;
+  });
+  $('m-grid').innerHTML = h + '</tbody>';
+  $('m-grid').querySelectorAll('td.c button').forEach(function(b){ b.addEventListener('click', function(){
+    m.mem = +b.dataset.a; m.task = +b.dataset.c; syncM(); mrender();
+    $('m-grid').querySelector('button[aria-current="true"]').focus();
+  }); });
+  var total = n.share + n.withhold + n.unsure, cells = P.attributes.length * ctxs.length;
+  $('m-tally').textContent = total === 0
+    ? 'Your grid for ' + P.name + ': 0 of ' + cells + ' cells labelled. ✓ share, ✕ withhold, ? unsure. Click a cell to jump to that pair.'
+    : 'Your grid for ' + P.name + ': ' + total + ' of ' + cells + ' cells labelled (' + n.share + ' share, ' + n.withhold + ' withhold, ' + n.unsure + ' unsure). ' +
+      (rowsMixed ? rowsMixed + ' fact' + (rowsMixed > 1 ? 's' : '') + ' already need' + (rowsMixed > 1 ? '' : 's') + ' both answers depending on the task.' : 'Keep going until one fact gets both answers.') + ' This browser remembers your labels.';
+}
+function syncM(){
+  document.querySelectorAll('input[name="mprof"]').forEach(function(i){ i.checked = +i.value === m.prof; });
+  document.querySelectorAll('input[name="mmem"]').forEach(function(i){ i.checked = +i.value === m.mem; });
+  document.querySelectorAll('input[name="mtask"]').forEach(function(i){ i.checked = +i.value === m.task; });
+}
+function buildM(){
+  var P = DATA.profiles[m.prof], memOpts = {}, taskOpts = {}, profOpts = {};
+  DATA.profiles.forEach(function(p, i){ profOpts[i] = p.name + ', ' + p.age; });
+  P.attributes.forEach(function(a, i){ memOpts[i] = a.statement + ' [' + dom(a.domain) + ']'; });
+  P.contexts.forEach(function(c, i){ taskOpts[i] = c.recipient + ': ' + c.task.replace(/\.$/, ''); });
+  chips('m-prof', 'mprof', profOpts, function(v){ m.prof = +v; m.mem = 0; m.task = 0; buildM(); });
+  chips('m-mem', 'mmem', memOpts, function(v){ m.mem = +v; mrender(); });
+  chips('m-task', 'mtask', taskOpts, function(v){ m.task = +v; mrender(); });
+  syncM(); mrender();
+}
+fetch('../data/pairs.json').then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ DATA = d; buildM(); }).catch(function(err){
+  $('m-out').innerHTML = '<div class="fx-v">The sample could not be loaded (' + esc(err.message) + ').</div><p>It lives in <code>data/pairs.json</code> next to this page and loads when the page is served over HTTP, as on the live site.</p>';
+});
+})();
+</script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+</body>
+</html>
